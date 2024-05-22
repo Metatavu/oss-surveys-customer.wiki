@@ -75,9 +75,10 @@ Tämä tarkoittaa, että sivuilla näkyvinä teksteinä käytetään todenmukais
     
 ```sql
 -- Lasketaan vastauksien määrä tietokannassa kyselylle
-select count(*)
+-- Korvaa kyselyn_id oikealla kyselyn ID:llä
+select pageanswer.createdat, pageanswer.answerkey
 from pageanswer
 join page on page.id = pageanswer.page_id
 join survey on page.survey_id = survey.id
-where survey.id = uuid_to_bin('74398809-af09-4cb3-ad35-450a1c947723');
+where survey.id = uuid_to_bin('kyselyn_id');
 ```
