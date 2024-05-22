@@ -1,84 +1,87 @@
-# SUSA testaus
+# SUSA - Instructions for proper production release testing
 
-Huomaathan, että testaamisessa käytetään vain sellaista materiaalia, mitä soisi myös asiakkaan näkevän.
+Please use only material that you would like the customer to see.
 
-Tämä tarkoittaa, että sivuilla näkyvinä teksteinä käytetään todenmukaista materiaalia sekä mediakirjastoon ladataan "tuotantokelpoisia" kuvia.
+This means that the texts visible on the pages are truthful and "production-ready" images are uploaded to the media library.
 
-#### Testauksen valmistelu
-- [ ] Luodaan uusi kysely
-- [ ] `Palaa alkunäyttöön` asetetaan lyhyt aika, esim. 10s
-- [ ] Lisätään kyselyyn kolme sivua
-     - [ ] Ensimmäisellä sivulla on `Valinta` tyyppinen kysymys
-         - [ ] Kysymyksellä on useampi vastausvaihtoehto, joista osassa on rivinvaihto ja osassa ei
-         - [ ] `Näytä painike` on pois päältä
-     - [ ] Toisella sivulla on `Monivalinta` tyyppinen kysymys
-         - [ ] Kysymyksellä on useampi vastausvaihtoehto, joista osassa on rivinvaihto ja osassa ei
-         - [ ] `Näytä painike` on päällä
-     - [ ] Kolmannella sivulla ei ole kyselyä
-         - [ ] `Näytä painike` on päällä
-- [ ] Yhdelle sivulle valitaan taustakuva
-- [ ] Yhdelle sivulle valitaan taustaksi `Vihreä`
-- [ ] Yhdelle sivulle valitaan taustaksi `Valkoinen`
-- [ ] Mediakirjastoon ladataan uusi kuvatiedosto
-- [ ] Kysely julkaistaan testilaitteelle
+#### Preparing the testing environment
+- [ ] Create a new survey
+- [ ] `Return to home screen` is set to small amount e.g. 10 seconds for more pleasant testing
+- [ ] Add 3 pages to the new survey
+    - [ ] First page has `Valinta` type question
+        - [ ] Question has multiple answer options, some of which have line breaks and some do not
+        - [ ] `Show button` is turned off
+    - [ ] Second page has `Monivalinta` type question
+        - [ ] Question has multiple answer options, some of which have line breaks and some do not
+        - [ ] `Show button` is turned on
+    - [ ] Third page does not have a question
+        - [ ] Header has text on multiple lines
+        - [ ] Paragraph has text on multiple lines
+        - [ ] `Show button` is turned on
+- [ ] A background image is chosen for one page
+- [ ] The background is set to Green for one page
+- [ ] The background is set to White for one page
+- [ ] A new image file is uploaded to the media library
+- [ ] The survey is published to the test device
 
-#### Testaus
-- [ ] Varmistetaan, että kysely näkyy laitteella samoin, kuin hallintaportaalissa
-- [ ] Varmistetaan, että uudella kyselyllä ei ole vastauksia
-    - [ ] Tietokannassa
-    - [ ] Hallintaportaalissa
-- [ ] Vastataan kyselyyn 1. kerran
-    - [ ] Ensimmäisellä sivulla
-        - [ ] Valitaan jokin vastausvaihtoehto
-    - [ ] Toisella sivulla
-        - [ ] Valitaan yksi vastausvaihtoehto
-    - [ ] Kolmannella sivulla
-        - [ ] Varmistetaan, että kysely palautuu automaattisesti määrätyn ajan mukaan alkunäyttöön
-- [ ] Tarkastetaan, että vastatukset näkyvät oikein ja niitä on oikea määrä
-    - [ ] Tietokannassa (vastauksen luomishetki `createdat` tulee olla vastaushetki, `answerkey` tulee olla `NULL`)
-    - [ ] Hallintaportaalissa 
-- **Vastauskertojen välillä on hyvä odottaa pieni hetki, jotta vastaushetkien tarkastelu on kätevämpää**
-- [ ] Vastataan kyselyyn 2. kerran
-    - [ ] Ensimmäisellä sivulla
-        - [ ] Valitaan jokin vastausvaihtoehto
-    - [ ] Toisella sivulla
-        - [ ] Valitaan useampi vastausvaihtoehto
-    - [ ] Kolmannella sivulla
-        - [ ] Varmistetaan, että laite palaa alkunäyttöön painiketta painamalla
-- [ ] Tarkastetaan, että vastatukset näkyvät oikein ja niitä on oikea määrä
-    - [ ] Tietokannassa (vastauksen luomishetki `createdat` tulee olla vastaushetki, `answerkey` tulee olla `NULL`)
-    - [ ] Hallintaportaalissa 
-- **Vastauskertojen välillä on hyvä odottaa pieni hetki, jotta vastaushetkien tarkastelu on kätevämpää**
-- [ ] Laite poistetaan verkosta
-    - Navigoi laitteen asetuksiin kaukosäätimellä ja poista WiFi käytöstä
-    - Halutessasi voit tarkastella verkkopiuhan avulla laitteen lokitietoja (kts. )
-- [ ] Vastataan kyselyyn 3. kerran
-    - [ ] Ensimmäisellä sivulla
-        - [ ] Valitaan jokin vastausvaihtoehto
-    - [ ] Toisella sivulla
-        - [ ] Valitaan jokin vastausvaihtoehto
-    - [ ] Kolmannella sivulla
-        - [ ] Varmistetaan, että laite palaa alkunäyttöön painiketta painamalla
-- [ ] Vastataan kyselyyn 4. kerran
-    - [ ] Ensimmäisellä sivulla
-        - [ ] Valitaan jokin vastausvaihtoehto
-    - [ ] Toisella sivulla
-        - [ ] Valitaan useampi vastausvaihtoehto
-    - [ ] Kolmannella sivulla
-        - [ ] Varmistetaan, että laite palaa alkunäyttöön painiketta painamalla
-- [ ] Laite kytketään takaisin verkkoon
-- **Laite pyrkii taustalla lähettämään vastaukset palvelimelle**
-- [ ] Tarkastetaan, että vastatukset näkyvät oikein ja niitä on oikea määrä
-    - [ ] Tietokannassa (vastauksen luomishetki `createdat` tulee olla vastaushetki, `answerkey` tulee olla `laitteen_id-sivun_id-vastauksen_id_laitteen_tietokannassa`)
-    - [ ] Hallintaportaalissa
-    
-    
+#### Testing
+
+- [ ] Ensure that the survey appears on the device the same way as in the management portal
+- [ ] Ensure that the new survey has no responses
+    - [ ] In the database
+    - [ ] In the management portal
+- [ ] Complete the survey for the 1st time
+    - [ ] On the first page
+        - [ ] Select an answer option
+    - [ ] On the second page
+        - [ ] Select one answer option
+    - [ ] On the third page
+        - [ ] Ensure that the survey returns to the start screen automatically after the set time
+- [ ] Check that the responses are displayed correctly and in the correct quantity
+    - [ ] In the database (response creation time `createdat` should be the time of response, `answerkey` should be `NULL`)
+    - [ ] In the management portal
+- **It is advisable to wait a moment between responses to make it easier to review the response times**
+- [ ] Complete the survey for the 2nd time
+    - [ ] On the first page
+        - [ ] Select an answer option
+    - [ ] On the second page
+        - [ ] Select multiple answer options
+    - [ ] On the third page
+        - [ ] Ensure that the device returns to the start screen by pressing a button
+- [ ] Check that the responses are displayed correctly and in the correct quantity
+    - [ ] In the database (response creation time `createdat` should be the time of response, `answerkey` should be `NULL`)
+    - [ ] In the management portal
+- **It is advisable to wait a moment between responses to make it easier to review the response times**
+- [ ] Remove the device from the network
+    - [ ] Navigate to the device settings with the remote control and disable WiFi
+    - [ ] If desired, you can view the device logs using a network cable (see )
+- [ ] Complete the survey for the 3rd time
+    - [ ] On the first page
+        - [ ] Select an answer option
+    - [ ] On the second page
+        - [ ] Select an answer option
+    - [ ] On the third page
+        - [ ] Ensure that the device returns to the start screen by pressing a button
+- [ ] Complete the survey for the 4th time
+    - [ ] On the first page
+        - [ ] Select an answer option
+    - [ ] On the second page
+        - [ ] Select multiple answer options
+    - [ ] On the third page
+        - [ ] Ensure that the device returns to the start screen by pressing a button
+- [ ] Reconnect the device to the network
+- **The device will attempt to send the responses to the server in the background**
+- [ ] Check that the responses are displayed correctly and in the correct quantity
+    - [ ] In the database (response creation time `createdat` should be the time of response, `answerkey` should be `device_id-page_id-response_id_in_device_db`)
+    - [ ] In the management portal
+
+#### Helpful SQL snippets
 ```sql
--- Lasketaan vastauksien määrä tietokannassa kyselylle
--- Korvaa kyselyn_id oikealla kyselyn ID:llä
+-- List the answers `createdat` and `answerkey` for the test survey
+-- Replace `SURVEY_ID` with the actual test surveys ID
 select pageanswer.createdat, pageanswer.answerkey
 from pageanswer
 join page on page.id = pageanswer.page_id
 join survey on page.survey_id = survey.id
-where survey.id = uuid_to_bin('kyselyn_id');
+where survey.id = uuid_to_bin('SURVEY_ID');
 ```
