@@ -46,7 +46,7 @@ Tämä tarkoittaa, että sivuilla näkyvinä teksteinä käytetään todenmukais
     - [ ] Kolmannella sivulla
         - [ ] Varmistetaan, että laite palaa alkunäyttöön painiketta painamalla
 - [ ] Tarkastetaan, että vastatukset näkyvät oikein ja niitä on oikea määrä
-    - [ ] Tietokannassa (vastauksen luomishetki `createdat` tulee olla vastaushetki)
+    - [ ] Tietokannassa (vastauksen luomishetki `createdat` tulee olla vastaushetki, `answerkey` tulee olla `NULL`)
     - [ ] Hallintaportaalissa 
 - **Vastauskertojen välillä on hyvä odottaa pieni hetki, jotta vastaushetkien tarkastelu on kätevämpää**
 - [ ] Laite poistetaan verkosta
@@ -69,7 +69,7 @@ Tämä tarkoittaa, että sivuilla näkyvinä teksteinä käytetään todenmukais
 - [ ] Laite kytketään takaisin verkkoon
 - **Laite pyrkii taustalla lähettämään vastaukset palvelimelle**
 - [ ] Tarkastetaan, että vastatukset näkyvät oikein ja niitä on oikea määrä
-    - [ ] Tietokannassa (vastauksen luomishetki `createdat` tulee olla vastaushetki)
+    - [ ] Tietokannassa (vastauksen luomishetki `createdat` tulee olla vastaushetki, `answerkey` tulee olla `laitteen_id-sivun_id-vastauksen_id_laitteen_tietokannassa`)
     - [ ] Hallintaportaalissa
     
     
