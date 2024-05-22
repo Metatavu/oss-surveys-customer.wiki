@@ -19,7 +19,7 @@ Tämä tarkoittaa, että sivuilla näkyvinä teksteinä käytetään todenmukais
 - [ ] Yhdelle sivulle valitaan taustakuva
 - [ ] Yhdelle sivulle valitaan taustaksi `Vihreä`
 - [ ] Yhdelle sivulle valitaan taustaksi `Valkoinen`
-- [ ] Mediakirjastoon ladataan uusi tiedosto
+- [ ] Mediakirjastoon ladataan uusi kuvatiedosto
 - [ ] Kysely julkaistaan testilaitteelle
 
 #### Testaus
